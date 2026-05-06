@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Portfolio</title>
+<link rel="icon" href="https://imgs.search.brave.com/A9Ks7zxYmBVDtXnb4p-Cbsd2qcrCG0gL7fLX0NR4_bk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9keW5h/bWljLmJyYW5kY3Jv/d2QuY29tL2Fzc2V0/L2xvZ28vOTkwMTBm/NTEtMWUzMC00YjNh/LWFhZTctY2M0MTdj/ZjQ2NjNjL2xvZ28t/c2VhcmNoLWdyaWQt/MXg_bG9nb1RlbXBs/YXRlVmVyc2lvbj0x/JnY9NjM5MDE0Njcz/Mzg0MDcwMDAwJmxh/eW91dD1hdXRvLTEt/MQ">
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#111;
+  --muted:#6e6e73;
+  --accent:#0071e3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* NAV */
+.nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 20px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+  z-index:1000;
+}
+
+.nav a{margin-left:15px;text-decoration:none;color:var(--text)}
+.btn{
+  background:var(--accent);
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+}
+
+/* HERO SLIDER */
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{opacity:1;}
+.hero-content{
+  position:absolute;
+  bottom:80px;
+  left:50px;
+  color:white;
+  max-width:500px;
+}
+.hero-content h1{font-size:2.5rem;}
+.hero-content p{margin:10px 0 20px;}
+
+/* SECTIONS */
+.section{padding:80px 20px;max-width:1100px;margin:auto;}
+.title{text-align:center;margin-bottom:40px;}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+.gallery img{
+  width:100%;
+  border-radius:12px;
+  cursor:pointer;
+  transition:transform .3s;
+}
+.gallery img:hover{transform:scale(1.03);}
+
+/* CATEGORIES */
+.categories{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.categories button{
+  padding:10px 15px;
+  border:1px solid #ddd;
+  border-radius:999px;
+  background:white;
+  cursor:pointer;
+}
+
+/* ABOUT */
+.about{
+  text-align:center;
+  color:var(--muted);
+  max-width:700px;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+  background:#f9f9f9;
+  text-align:center;
+}
+.testimonial{
+  margin-bottom:20px;
+}
+
+/* PRICING */
+.pricing{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+}
+
+/* CONTACT */
+form{
+  display:grid;
+  gap:10px;
+  max-width:500px;
+  margin:auto;
+}
+input,textarea{
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:10px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  background:#111;
+  color:white;
+}
+
+/* LIGHTBOX */
+#lightbox{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+#lightbox img{
+  max-width:90%;
+  max-height:90%;
+}
+
+@media(max-width:600px){
+  .hero-content{left:20px;bottom:40px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <strong>NON and LUN </strong>
+  <div>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="btn">Book Now</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slide active" style="background-image:url('/non\ lun/retouch_2026032101543469.jpg')"></div>
+  <div class="slide" style="background-image:url('/non\ lun/Screenshot_20260327_223758_Gallery.jpg')"></div>
+
+  <div class="hero-content">
+    <h1>Capturing Moments That Matter</h1>
+    <p>Luxury photography for weddings, portraits, and brands.</p>
+    <button class="btn">Book a Session</button>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <h2 class="title">Explore Albums</h2>
+  <div class="categories">
+    <button>Weddings</button>
+    <button>Portraits</button>
+    <button>Travel</button>
+    <button>Brands</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <h2 class="title">Featured Work</h2>
+  <div class="gallery">
+    <img src="20260314_142707.jpg"/>
+    <img src="20260314_152523.jpg"/>
+    <img src="20260314_152530 - Copy.jpg"/>
+    <img src="20260422_081257.jpg"/>
+    <img src="IMG_20260315_222324_861.jpg"/>
+    <img src="retouch_2026031502121077.jpg"/>
+    <img src="retouch_2026032101543469.jpg"/>
+    <img src="retouch_2026032101585136.jpg"/>
+    <img src="retouch_2026032102005306.jpg"/>
+    <img src="Screenshot_20260318_135656_Facebook.jpg"/>
+    <img src="Screenshot_20260318_135739_Facebook.jpg"/>
+    <img src="Screenshot_20260327_223758_Gallery.jpg"/>
+    <img src="Screenshot_20260504_173030_Gallery.jpg"/>
+    <img src="Screenshot_20260504_173107_Gallery.jpg"/>
+    <img src="Screenshot_20260504_173121_Gallery.jpg"/>
+    <img src="Screenshot_20260504_173123_Gallery.jpg"/>
+
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about">
+  <h2>About Me</h2>
+  <p>I promise to keep doing my best to make you feel special, appreciated, and loved, as you deserve. You mean the world to me, and there’s no way I could ever put into words just how deeply I care for you. I hope that in every smile, every laugh, and every quiet moment together, you feel my love and know just how much you mean to me.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <h2 class="title">Sometimes, words seem so small compared to what I feel for you, but I’ll try my best to capture the love that fills my heart whenever I think of you. You’re not only my girlfriend but also my partner, my inspiration, and my constant. Every day, I find more reasons to appreciate you, admire you, and, most importantly, love you even more.
+
+</h2>
+  <div class="testimonial">"Absolutely stunning photos!"</div>
+  <div class="testimonial">"Professional and creative."</div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <h2 class="title">Packages</h2>
+  <div class="pricing">
+    <div class="card">
+      <h3>Basic</h3>
+      <p>Perfect for portraits</p>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <p>Weddings & events</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta">
+  <h2>Ready to Book Your Session?</h2>
+  <button class="btn">Get Quote</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <h2 class="title">Contact</h2>
+  <form>
+    <input placeholder="Name" />
+    <input placeholder="Email" />
+    <textarea placeholder="Message"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 PhotoBrand | Instagram | WhatsApp
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox"><img/></div>
+
+<script>
+// Slider
+let slides=document.querySelectorAll('.slide');
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove('active');
+  i=(i+1)%slides.length;
+  slides[i].classList.add('active');
+},4000);
+
+// Lightbox
+document.querySelectorAll('.gallery img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    let box=document.getElementById('lightbox');
+    box.style.display='flex';
+    box.querySelector('img').src=img.src;
+  });
+});
+
+document.getElementById('lightbox').addEventListener('click',()=>{
+  document.getElementById('lightbox').style.display='none';
+});
+</script>
+
+</body>
+</html>
